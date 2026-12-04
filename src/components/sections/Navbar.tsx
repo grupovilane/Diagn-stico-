@@ -4,6 +4,7 @@ import { EASE } from "@/components/motion";
 import LogoHorizontal from "@/components/brand/LogoHorizontal";
 import LogoSymbol from "@/components/brand/LogoSymbol";
 import ButtonLinha from "@/components/ui/ButtonLinha";
+import Icon from "@/components/ui/Icon";
 import { NAV_LINKS } from "@/config";
 import { useDiagnostico } from "@/lib/diagnostico";
 
@@ -79,59 +80,77 @@ export default function Navbar() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            id="menu-mobile"
-            key="menu-mobile"
-            initial={reduced ? { opacity: 0 } : { opacity: 0, y: -28, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={reduced ? { opacity: 0 } : { opacity: 0, y: -20, scale: 0.98 }}
-            transition={{ duration: reduced ? 0.25 : 0.42, ease: EASE }}
-            style={{ transformOrigin: "top center" }}
-            className="pointer-events-auto fixed inset-x-0 bottom-0 top-20 z-40 origin-top overflow-y-auto border-t border-g800 bg-black shadow-none lg:hidden"
-          >
-            <motion.nav
-              aria-label="Menu"
-              className="container-v flex min-h-full flex-col justify-between pb-12 pt-6"
-              initial="fechado"
-              animate="aberto"
-              variants={{
-                fechado: {},
-                aberto: { transition: { staggerChildren: reduced ? 0 : 0.06, delayChildren: reduced ? 0 : 0.1 } },
-              }}
-            >
-              <ul>
-                {NAV_LINKS.map((l) => (
-                  <motion.li
-                    key={l.href}
-                    className="border-b border-g800"
+          <>
+            {/* Película atrás do menu: escurece a página e fecha ao tocar fora */}
+            <motion.div
+              key="menu-pelicula"
+              aria-hidden="true"
+              onClick={() => setOpen(false)}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduced ? 0.2 : 0.35, ease: EASE }}
+              className="pointer-events-auto fixed inset-0 z-0 bg-black/60 lg:hidden"
+            />
+
+            {/* Menu em cartão flutuante, arredondado, só do tamanho do conteúdo */}
+            <div className="pointer-events-none fixed inset-x-0 top-[76px] z-10 flex justify-center lg:hidden">
+              <motion.div
+                id="menu-mobile"
+                key="menu-mobile"
+                role="dialog"
+                aria-label="Menu"
+                initial={reduced ? { opacity: 0 } : { opacity: 0, y: -16, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={reduced ? { opacity: 0 } : { opacity: 0, y: -12, scale: 0.97 }}
+                transition={{ duration: reduced ? 0.2 : 0.4, ease: EASE }}
+                style={{ transformOrigin: "top center" }}
+                className="pointer-events-auto w-[92%] rounded-bloco border border-g800 bg-g900 p-3"
+              >
+                <motion.nav
+                  aria-label="Menu"
+                  initial="fechado"
+                  animate="aberto"
+                  variants={{
+                    fechado: {},
+                    aberto: { transition: { staggerChildren: reduced ? 0 : 0.05, delayChildren: reduced ? 0 : 0.08 } },
+                  }}
+                >
+                  <ul>
+                    {NAV_LINKS.map((l) => (
+                      <motion.li
+                        key={l.href}
+                        variants={{
+                          fechado: { opacity: 0, y: reduced ? 0 : -8 },
+                          aberto: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } },
+                        }}
+                      >
+                        <a
+                          href={l.href}
+                          onClick={() => setOpen(false)}
+                          className="flex min-h-[56px] items-center justify-between rounded-[20px] px-4 text-[22px] font-medium tracking-[-0.02em] text-off transition-colors duration-200 active:bg-g800"
+                        >
+                          <span>{l.label}</span>
+                          <Icon name="seta" size={18} />
+                        </a>
+                      </motion.li>
+                    ))}
+                  </ul>
+                  <motion.div
+                    className="mt-2 border-t border-g800 p-2 pt-4"
                     variants={{
-                      fechado: { opacity: 0, y: reduced ? 0 : -12 },
-                      aberto: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } },
+                      fechado: { opacity: 0, y: reduced ? 0 : -8 },
+                      aberto: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE } },
                     }}
                   >
-                    <a
-                      href={l.href}
-                      onClick={() => setOpen(false)}
-                      className="block py-6 text-[40px] font-medium leading-none tracking-[-0.025em] text-off"
-                    >
-                      {l.label}
-                    </a>
-                  </motion.li>
-                ))}
-              </ul>
-              <motion.div
-                className="mt-12"
-                variants={{
-                  fechado: { opacity: 0, y: reduced ? 0 : -12 },
-                  aberto: { opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE } },
-                }}
-              >
-                <ButtonLinha location="navbar" onClick={() => setOpen(false)}>
-                  Agendar diagnóstico
-                </ButtonLinha>
+                    <ButtonLinha location="navbar" className="w-full" onClick={() => setOpen(false)}>
+                      Agendar diagnóstico
+                    </ButtonLinha>
+                  </motion.div>
+                </motion.nav>
               </motion.div>
-            </motion.nav>
-          </motion.div>
+            </div>
+          </>
         )}
       </AnimatePresence>
     </header>
