@@ -1,0 +1,80 @@
+/* Tokens Vilane Marketing. Fonte da verdade: reference/identidade-vilane.html */
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/geist-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/geist-sans-latin-500-normal.woff2") format("woff2");
+}
+/* 600: só para palavras em destaque (<strong>) */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../assets/fonts/geist-sans-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../assets/fonts/geist-mono-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/geist-mono-latin-500-normal.woff2") format("woff2");
+}
+
+:root {
+  /* Cor */
+  --vilane-black: #0a0a0a;
+  --grafite-900: #1c1c1c;
+  --grafite-800: #2a2a2a;
+  --cinza-500: #929292;
+  --off-white: #f2f2ee;
+  --off-white-2: #e6e6e1;
+  --off-white-3: #d6d6d0;
+  --cinza-700: #5e5e5a;
+  --verde-sinal: #c9f04a;
+
+  /* Efeito: a única luz permitida */
+  --brilho-sinal: 0 0 16px 0 rgba(201, 240, 74, 0.45);
+
+  /* Ângulo Vilane */
+  --angulo-vilane: 13deg;
+
+  /* Escala tipográfica fluida (mobile ~70% a 90% do desktop) */
+  --fs-display-1: clamp(52px, 6.6vw, 120px);
+  --fs-display-2: clamp(48px, 6.2vw, 88px);
+  --fs-display-3: clamp(40px, 4.6vw, 64px);
+  --fs-titulo-1: clamp(34px, 3.2vw, 44px);
+  --fs-titulo-2: clamp(22px, 2vw, 28px);
+  --fs-texto-l: clamp(18px, 1.4vw, 20px);
+
+  /* Cantos: raio dos blocos (cartões, painéis, diálogo). Elementos arredondados dentro deles
+     derivam deste valor: raio de dentro = raio do bloco − espaço (skill cantos-apple). */
+  --raio-bloco: 32px;
+
+  /* Ritmo */
+  --secao-y: 60px;
+  --margem-x: 24px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --secao-y: 96px;
+    --margem-x: 72px;
+  }
+}

@@ -1,0 +1,272 @@
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: var(--vilane-black);
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--vilane-black);
+    color: var(--off-white);
+    font-family: "Geist", ui-sans-serif, sans-serif;
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: var(--verde-sinal);
+    color: var(--vilane-black);
+  }
+  :focus-visible {
+    outline: 2px solid var(--verde-sinal);
+    outline-offset: 2px;
+  }
+  .tema-claro :focus-visible {
+    outline-color: var(--vilane-black);
+  }
+  h1, h2, h3 {
+    font-weight: 500;
+  }
+  /* Destaque: Geist 600. Em texto cinza, a palavra destacada sobe para a cor principal do fundo. */
+  strong {
+    font-weight: 600;
+  }
+  .text-c500 strong {
+    color: var(--off-white);
+  }
+  .text-c700 strong {
+    color: var(--vilane-black);
+  }
+}
+
+@layer components {
+  /* Container herdado da 4Top: 92% da largura, máximo 88rem */
+  .container-v {
+    width: 92%;
+    max-width: 88rem;
+    margin-inline: auto;
+  }
+  @media (min-width: 1024px) {
+    .container-v {
+      width: calc(100% - 2 * var(--margem-x));
+    }
+  }
+
+  .secao {
+    padding-block: var(--secao-y);
+  }
+
+  .rotulo {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .micro {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 0.12em;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .numeral {
+    font-family: "Geist Mono", ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.08em;
+    font-weight: 400;
+  }
+
+  /*
+   * Botões em Liquid Glass (skill liquid-glass) com acabamento de vidro da Apple.
+   * Sobre fundo preto não há o que refratar, então o "vidro" vem das camadas de luz:
+   * corpo translúcido, brilho especular no topo, borda de luz fina e reflexo interno na base.
+   * O motor da skill continua cuidando da refração (Chrome/Edge), da mola e do brilho ao toque.
+   * As camadas de luz ficam no ::after, que pinta acima das camadas da skill e abaixo do texto.
+   */
+  .btn-sinal,
+  .btn-linha,
+  .btn-vidro {
+    font-family: "Geist", ui-sans-serif, sans-serif;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    gap: 12px;
+  }
+  .btn-linha::after,
+  .btn-vidro::after,
+  .nav-vidro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    transition: opacity 300ms ease;
+  }
+
+  /* ---- Vidro neutro (secundários) ---- */
+  .btn-linha,
+  .btn-vidro {
+    color: var(--off-white);
+    --lg-solid: #1b1b1d;
+    --lg-glow-color: rgb(255 255 255 / 0.22);
+    box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.9);
+  }
+  /* corpo: translúcido, mais claro no alto, como luz atravessando a lâmina */
+  .lg-ready.btn-linha[data-lg-mode] > .lg-layers > .lg-fill,
+  .lg-ready.btn-vidro[data-lg-mode] > .lg-layers > .lg-fill,
+  .lg-ready.nav-vidro[data-lg-mode] > .lg-layers > .lg-fill {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.14) 0%, rgb(255 255 255 / 0.05) 52%, rgb(255 255 255 / 0.04) 70%, rgb(255 255 255 / 0.09) 100%);
+  }
+  /* luz: domo especular no topo, filete de luz na borda, reflexo interno na base */
+  .btn-linha::after,
+  .btn-vidro::after,
+  .nav-vidro::after {
+    background:
+      radial-gradient(60% 70% at 22% -10%, rgb(255 255 255 / 0.3), transparent 70%),
+      radial-gradient(50% 60% at 82% 115%, rgb(255 255 255 / 0.12), transparent 70%);
+    box-shadow:
+      inset 1px 1.5px 0 -0.5px rgb(255 255 255 / 0.65),
+      inset -1px -1.5px 0 -0.5px rgb(255 255 255 / 0.28),
+      inset 0 0 0 1px rgb(255 255 255 / 0.1),
+      inset 0 12px 14px -12px rgb(255 255 255 / 0.3),
+      inset 0 -10px 14px -12px rgb(255 255 255 / 0.2);
+  }
+  .btn-linha:hover::after,
+  .btn-vidro:hover::after {
+    box-shadow:
+      inset 1px 1.5px 0 -0.5px rgb(255 255 255 / 0.85),
+      inset -1px -1.5px 0 -0.5px rgb(255 255 255 / 0.4),
+      inset 0 0 0 1px rgb(255 255 255 / 0.16),
+      inset 0 12px 14px -12px rgb(255 255 255 / 0.4),
+      inset 0 -10px 14px -12px rgb(255 255 255 / 0.28);
+  }
+
+  /* ---- Primário: verde sólido da marca, sem vidro ---- */
+  .btn-sinal {
+    height: 56px;
+    padding: 0 28px;
+    font-size: 15px;
+    color: var(--vilane-black);
+    background: var(--verde-sinal);
+    border-radius: 999px;
+    transition: box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1), background-color 300ms ease;
+  }
+  .btn-sinal:hover {
+    box-shadow: var(--brilho-sinal);
+  }
+  .btn-sinal:focus-visible {
+    outline: 2px solid var(--verde-sinal);
+    outline-offset: 3px;
+  }
+  .btn-sinal .btn-conteudo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-sinal:hover .btn-conteudo {
+    transform: translateX(4px);
+  }
+
+  /* Navbar flutuante: mesmo vidro neutro dos botões */
+  .nav-vidro {
+    color: var(--off-white);
+    --lg-solid: #1b1b1d;
+  }
+  /* No celular a barra fica sem a cápsula: só o logo no centro e o Menu, sobre o desfoque do topo */
+  @media (max-width: 1023px) {
+    .nav-vidro > .lg-layers,
+    .nav-vidro::after {
+      display: none;
+    }
+  }
+  @media (min-width: 1024px) {
+    .nav-vidro {
+      box-shadow: 0 12px 36px -14px rgb(0 0 0 / 0.95);
+    }
+  }
+
+  /* tamanhos */
+  .btn-linha {
+    height: 48px;
+    padding: 0 22px;
+    font-size: 14px;
+  }
+  .btn-vidro {
+    height: 56px;
+    padding: 0 28px;
+    font-size: 15px;
+  }
+
+  /* Botão texto: Geist, caixa normal, sublinhado. Diferente dos rótulos informativos (mono, caixa alta). */
+  .btn-texto {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 56px;
+    font-family: "Geist", ui-sans-serif, sans-serif;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.005em;
+    font-weight: 500;
+    color: var(--off-white);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 6px;
+    text-decoration-color: var(--cinza-500);
+    transition: text-decoration-color 300ms ease, color 300ms ease;
+  }
+  .btn-texto:hover {
+    text-decoration-color: var(--off-white);
+  }
+
+  /* Links de navegação (navbar e rodapé): Geist, caixa normal. Os rótulos informativos seguem em mono, caixa alta. */
+  .link-mono {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: "Geist", ui-sans-serif, sans-serif;
+    font-size: 15px;
+    line-height: 20px;
+    letter-spacing: -0.005em;
+    font-weight: 500;
+    color: var(--off-white-3);
+    transition: color 200ms ease;
+  }
+  .link-mono:hover {
+    color: var(--off-white);
+  }
+}
+
+@layer utilities {
+  /* Grão de filme global (herdado da 4Top) */
+  .noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
